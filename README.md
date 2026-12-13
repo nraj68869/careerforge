@@ -21,7 +21,7 @@ and review applicants, and a placement officer tracks the whole pipeline.
 Spring Boot · Spring Security · JPA/Hibernate · PostgreSQL · React (Vite) · Recoil
 
 ## Run it locally
-1. Install JDK 21+, Node.js LTS and PostgreSQL. Create an empty database.
+1. Install JDK 25 (LTS), Node.js LTS and PostgreSQL. Create an empty database.
 2. `backend/.env.example` → copy to `backend/.env` and fill in your values
    (generate `JWT_SECRET` with `openssl rand -base64 32`).
 3. Backend: `cd backend && ./mvnw spring-boot:run`
