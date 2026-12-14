@@ -30,6 +30,7 @@ function App() {
   const [ready, setReady] = useRecoilState(authReadyState);
   const [sessionMessage, setSessionMessage] = useState("");
   const [route, navigate] = useHashRoute();
+  const hasResetToken = new URLSearchParams(window.location.search).has("resetToken");
 
   const resetSearchInput = useResetRecoilState(searchInputState);
   const resetSearch = useResetRecoilState(searchState);
@@ -90,7 +91,7 @@ function App() {
   }
 
   if (!ready) return <div className="auth-loading">Loading…</div>;
-  if (!user) return <AuthPage onLoggedIn={handleLoggedIn} message={sessionMessage} />;
+  if (!user || hasResetToken) return <AuthPage onLoggedIn={handleLoggedIn} message={sessionMessage} />;
   if (user.role === "RECRUITER" && user.approvalStatus !== "APPROVED") {
   return <PendingApprovalPage onLogout={handleLogout} />;
 }

@@ -261,6 +261,10 @@ h1 { color: var(--color-heading); }
 .auth-submit:disabled { opacity: .7; cursor: wait; }
 .btn-spinner { width: 15px; height: 15px; border: 2px solid rgba(255, 255, 255, .3); border-top-color: #a3e635; border-radius: 50%; animation: spin .8s linear infinite; }
 
+.auth-forgot, .auth-back { border: 0; background: transparent; color: #4d7c0f; font: 700 13px 'DM Sans', sans-serif; cursor: pointer; }
+.auth-forgot { display: block; margin: 12px auto 0; padding: 4px 8px; }
+.auth-back { margin: 0 0 20px; padding: 0; }
+.auth-forgot:hover, .auth-back:hover { color: #365314; text-decoration: underline; }
 .auth-note { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 22px 0 0; color: #94a3b8; font-size: 12px; }
 
 @media (max-width: 900px) {

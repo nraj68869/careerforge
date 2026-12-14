@@ -9,6 +9,7 @@ and review applicants, and a placement officer tracks the whole pipeline.
 - Jobs with required skills and a minimum CGPA, plus a **match score** for every student/job pair
 - Applications with a server-enforced status flow: Applied → Shortlisted → Selected / Rejected
 - Student profiles with a **PDF resume upload** or a resume link
+- Email-based password reset links (SMTP configuration required)
 - Notifications (bell icon), CSV placement report, admin dashboard
 
 ## Security design
@@ -24,9 +25,13 @@ Spring Boot · Spring Security · JPA/Hibernate · PostgreSQL · React (Vite) ·
 1. Install JDK 25 (LTS), Node.js LTS and PostgreSQL. Create an empty database.
 2. `backend/.env.example` → copy to `backend/.env` and fill in your values
    (generate `JWT_SECRET` with `openssl rand -base64 32`).
+   Configure the `MAIL_*` and `FRONTEND_URL` values there to enable password reset emails.
 3. Backend: `cd backend && ./mvnw spring-boot:run`
 4. Frontend: `cd Frontend/careereforge && cp .env.example .env && npm install && npm run dev`
 5. Open http://localhost:5173 and log in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from your `.env`.
+
+On the login screen, select **Forgot password?** to request a reset email. Reset links expire
+after 30 minutes and can only be used once.
 
 ## Tests
 `cd backend && ./mvnw test -Dtest="*Test"`

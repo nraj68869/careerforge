@@ -12,11 +12,27 @@ export const authApi = {
     return data.user;
   },
   changePassword(currentPassword, newPassword) {
-  return request("/auth/password", {
-    method: "PUT",
-    body: JSON.stringify({ currentPassword, newPassword }),
-  });
-},
+    return request("/auth/password", {
+      method: "PUT",
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+  },
+
+  requestPasswordReset(email) {
+    return request("/auth/password-reset/request", {
+      method: "POST",
+      auth: false,
+      body: JSON.stringify({ email }),
+    });
+  },
+
+  confirmPasswordReset(token, newPassword) {
+    return request("/auth/password-reset/confirm", {
+      method: "POST",
+      auth: false,
+      body: JSON.stringify({ token, newPassword }),
+    });
+  },
 
   register(name, email, password, role) {
     return request("/auth/register", {
